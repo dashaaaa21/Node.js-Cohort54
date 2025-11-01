@@ -16,7 +16,7 @@ app.delete('/blogs/:title', (req, res) => {
   }
 });
 
-app.put('/posts/:title', (req, res) => {
+app.put('/blogs/:title', (req, res) => {
   const title = req.params.title;
   const { content } = req.body;
 
@@ -60,5 +60,10 @@ app.get('/blogs/:title', (req, res) => {
     res.status(404).send('This post does not exist!');
   }
 });
+
+app.get('/', function (req, res) {
+  res.send('Hello World')
+})
+
 
 app.listen(3000, () => console.log('Server running on http://localhost:3000'));
